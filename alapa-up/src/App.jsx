@@ -10,8 +10,8 @@ function App() {
         <Navbar />
       </header>
       <div>
+        <Home />
         <Projects/>
-        {/* <Home /> */}
         </div>
 
       <main>

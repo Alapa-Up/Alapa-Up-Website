@@ -11,7 +11,7 @@ const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <header className="bg-[#08082A] border-b border-white/10 flex flex-col items-center py-4 md:py-6 px-6 md:px-12 shadow-md sticky top-0 z-50"> 
+        <header className = "fixed top-0 left-0 right-0 bg-[#08082A] border-b border-white/20 flex flex-col items-center py-4 md:py-6 md:px-12 shadow-md z-50">
             
             <div className="flex w-full items-center justify-between">
                 <div className="flex items-center">
