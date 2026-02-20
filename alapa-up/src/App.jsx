@@ -1,6 +1,7 @@
 import './App.css' 
 import Navbar from "./components/Alapa-Up-Navbar.jsx";
 import Home from "./components/Alapa-Up-Home.jsx";
+import AboutUs from "./components/Alapa-Up-AboutUs.jsx";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       </header>
       <div>
         <Home />
+        <AboutUs />
         </div>
 
       <main>
