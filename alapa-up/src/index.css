@@ -1,21 +1,7 @@
 @import "tailwindcss";
 
 body {
-  margin: 0;
-  padding: 0;
+  background-color: #ffffff;
+  background-size: 50px;
   min-height: 100vh;
-  background: linear-gradient(
-    to bottom, 
-    #030719 0%, 
-    #1E2C73 50%, 
-    #030719 64%
-  );
-  background-attachment: fixed;
-  color: white;
-}
-
-.nav-solid {
-  background-color: #08082A;
-  border-bottom: 1px solid #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
 }
