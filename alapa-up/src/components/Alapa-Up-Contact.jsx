@@ -1,9 +1,14 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import emailjs from '@emailjs/browser';
 import useInView from '../hooks/useInView';
 
+const EMAILJS_SERVICE_ID  = 'service_qjyn2mq';
+const EMAILJS_TEMPLATE_ID = 'template_xy1vqtg';
+const EMAILJS_PUBLIC_KEY  = 'A95TFpbltXKDXpwuq';
+
 const contactInfo = [
-  { label: 'Email',    value: 'hello@alapa-up.com',     href: 'mailto:hello@alapa-up.com' },
-  { label: 'Phone',    value: '+63 900 000 0000',        href: 'tel:+639000000000' },
+  { label: 'Email',    value: 'devteam1025@gmail.com' },
+  { label: 'Phone',    value: '+63 xxx xxxx xxxx'},
   { label: 'Location', value: 'Philippines · Worldwide', href: null },
 ];
 
@@ -15,8 +20,11 @@ const socialLinks = [
 ];
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
+  const [form, setForm]       = useState({ name: '', email: '', message: '' });
+  const [sent, setSent]       = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError]     = useState('');
+  const formEl                = useRef(null);
 
   const [headerRef, headerVisible] = useInView();
   const [leftRef,   leftVisible]   = useInView();
@@ -27,7 +35,19 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSent(true);
+    setLoading(true);
+    setError('');
+
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formEl.current, EMAILJS_PUBLIC_KEY)
+      .then(() => {
+        setSent(true);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError('Something went wrong. Please try again or email us directly.');
+        setLoading(false);
+      });
   };
 
   return (
@@ -120,6 +140,7 @@ const Contact = () => {
               </div>
             ) : (
               <form
+                ref={formEl}
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-5 rounded-2xl p-8 border"
                 style={{ backgroundColor: '#F9F8F6', borderColor: '#0F0F0F' }}
@@ -169,13 +190,20 @@ const Contact = () => {
 
                 <button
                   type="submit"
-                  className="hover-scale mt-2 text-xs font-bold tracking-widest uppercase px-8 py-4 rounded-full border self-start transition-colors duration-300"
+                  disabled={loading}
+                  className="hover-scale mt-2 text-xs font-bold tracking-widest uppercase px-8 py-4 rounded-full border self-start transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ backgroundColor: '#0F0F0F', color: '#F9F8F6', borderColor: '#0F0F0F' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#F9F8F6'; e.currentTarget.style.color = '#0F0F0F'; }}
+                  onMouseEnter={(e) => { if (!loading) { e.currentTarget.style.backgroundColor = '#F9F8F6'; e.currentTarget.style.color = '#0F0F0F'; } }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0F0F0F'; e.currentTarget.style.color = '#F9F8F6'; }}
                 >
-                  Send Message →
+                  {loading ? 'Sending…' : 'Send Message →'}
                 </button>
+
+                {error && (
+                  <p className="text-xs font-semibold mt-1" style={{ color: '#c0392b' }}>
+                    {error}
+                  </p>
+                )}
               </form>
             )}
           </div>

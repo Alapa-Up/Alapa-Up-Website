@@ -2,47 +2,27 @@ import useInView from '../hooks/useInView';
 
 const projects = [
   {
-    title: 'Lumina Studio',
+    title: 'Alapa-Up Portfolio',
     category: 'Web Design & Development',
     description: 'A full brand refresh and website rebuild for a photography studio. Responsive, fast, and conversion-optimised.',
     tags: ['React', 'Tailwind', 'Figma'],
-    year: '2024',
+    year: '2026',
   },
   {
-    title: 'GreenCart',
+    title: 'JM Figurines',
     category: 'E-Commerce',
     description: 'An eco-friendly marketplace connecting local farmers to urban consumers with seamless order tracking.',
-    tags: ['Next.js', 'Stripe', 'Node.js'],
+    tags: ['HTML/CSS', 'JavaScript', 'Node.js'],
     year: '2024',
   },
   {
-    title: 'Nexus Analytics',
+    title: 'Yakap Kalinga',
     category: 'Dashboard & SaaS',
-    description: 'A data analytics dashboard helping SMEs visualise their KPIs in real time with clean, actionable reports.',
-    tags: ['React', 'Chart.js', 'REST API'],
-    year: '2023',
+    description: 'A community donation and outreach platform designed to connect donors with charitable initiatives through an accessible and responsive web interface.',
+    tags: ['React', 'Tailwind', 'REST API', 'Firebase'],
+    year: '2025',
   },
-  {
-    title: 'Verra Law',
-    category: 'Corporate Website',
-    description: 'Professional website for a law firm focusing on trust, clarity, and easy client appointment booking.',
-    tags: ['Next.js', 'Sanity CMS', 'SEO'],
-    year: '2023',
-  },
-  {
-    title: 'PulseGym',
-    category: 'Brand & Web',
-    description: 'Energetic fitness brand identity paired with a membership-driven web platform and class scheduling.',
-    tags: ['React', 'Firebase', 'Branding'],
-    year: '2023',
-  },
-  {
-    title: 'Solara Events',
-    category: 'Landing Page',
-    description: 'High-converting event landing page with countdown timer, RSVP flow, and social sharing integration.',
-    tags: ['HTML/CSS', 'JS', 'Mailchimp'],
-    year: '2022',
-  },
+
 ];
 
 const Projects = () => {
