@@ -4,14 +4,14 @@ const projects = [
   {
     title: 'Alapa-Up Portfolio',
     category: 'Web Design & Development',
-    description: 'A full brand refresh and website rebuild for a photography studio. Responsive, fast, and conversion-optimised.',
+    description: 'A modern software solutions company website that showcases services, company information, and responsive landing pages with smooth animations.',
     tags: ['React', 'Tailwind', 'Figma'],
     year: '2026',
   },
   {
     title: 'JM Figurines',
     category: 'E-Commerce',
-    description: 'An eco-friendly marketplace connecting local farmers to urban consumers with seamless order tracking.',
+    description: 'An informative e-commerce website for an anime figure shop, featuring product collections, preorder listings, and a clean catalog browsing experience.',
     tags: ['HTML/CSS', 'JavaScript', 'Node.js'],
     year: '2024',
   },
